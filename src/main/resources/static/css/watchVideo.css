@@ -1,0 +1,290 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+}
+
+.video-container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.video-left-section {
+    display:flex;
+    flex-direction: column;
+    width: 60%;
+}
+.video-left-section video{
+	border-radius: 15px;
+}
+.video-right-section {
+    display: flex;
+    flex-direction:column;
+    align-items: flex-start;
+    width: 40%;
+}
+
+.video-titles{
+	margin-top: 10px;
+}
+
+.video-channel-info {
+    display: flex;
+    justify-content: space-between; /* Pushes left & right apart */
+    align-items: center;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap; /* Responsive */
+}
+
+.video-channel-details {
+    display: flex;
+	align-items:center;
+	justify-content:center;
+    gap: 10px;
+}
+
+.video-channel-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.video-sub-details h3{
+	margin: 0px;
+	
+}
+.video-sub-details p{
+	margin: 0px;
+}
+.video-channel-actions{
+	display: flex;
+}
+.video-channel-actions button {
+    margin-left: 10px;
+    padding: 6px 12px;
+    border: none;
+    cursor: pointer;
+	font-size:20px;
+   
+}
+.like-btn i{
+	color: black;
+}
+.subscribe-btn {
+    background-color: red;
+    color: white;
+    padding:5px;
+    border-radius: 20px;
+    border:none;
+    text-align: center;
+    cursor: pointer;
+}
+.like-btn{
+	margin-left: 50px;
+}
+.share-btn{
+	color: red;
+	margin-left: 50px;
+}
+.video-description {
+    margin-top: 10px;
+    background: #fff;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.recommended-video {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+#views{
+	font-size: 0.9rem;
+    color: #606060;
+}
+#upload-time{
+	font-size: 0.9rem;
+    color: #606060;
+}
+.thumbnail {
+    width: 250px;
+    height: 120px;
+    object-fit: cover;
+    border-radius:10px;
+}
+
+.video-meta h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.video-meta p {
+    font-size: 12px;
+    color: gray;
+}
+.unsubscribe-popup{
+	display:none;
+	position: absolute;
+	top:81%;
+	left:16%;
+	border:none;
+	width: 170px;
+	height: 120px;
+	border-radius: 10px;
+	background-color: white;
+	cursor: pointer;
+	
+}
+
+.unsubscribe-buttons{
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;	
+	padding: 20px;
+	gap:10px;
+	
+}
+.unsubscribe-buttons:hover{
+	
+	
+}
+.unsubscribe-buttons p:hover{
+	background-color: blue;
+	width: 100%;
+	border-radius: 5px;
+	
+} 
+.unsubscribe-buttons i{
+	margin-right: 10px;
+}
+
+.comments-section{
+	margin-top:20px;
+	width: 100%;
+	height: auto;
+	border: 2px solid black;
+	display: flex;
+	flex-direction: column;
+	gap:20px;
+}
+.comments-header{
+	display: flex;
+	font-size: 20px;
+	gap:10px;
+}
+
+.comments-header h3{
+	margin-left: 20px;
+}
+.new-comment{
+	display: flex;
+	align-items: flex-start;
+	gap:10px;
+}
+.new-comment img{
+	width: 50px;
+	height: 50px;
+}
+.new-comment input{
+	width: 90%;
+	border:none;
+	padding:8px;
+	border-bottom: 1px solid #ccc;
+}
+#comment-expanded{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+#comment-expanded.hidden{
+	display: none;
+}
+#comment-textarea{
+	width: 100%;
+	border:none;
+	border-bottom: 1px solid #ccc;
+     outline: none;
+}
+.comment-actions{
+	display: flex;
+	gap:20px;
+	justify-content: flex-end;
+}
+#cancel-btn{
+	padding:10px;
+	border:none;
+	font-size:15px;
+	background: none;
+	cursor:pointer;
+}
+#cancel-btn:hover{
+	 background-color: #ccc;
+	 border-radius:10px;
+}
+#comment-btn{
+	padding:5px;
+	font-size:15px;
+	border:none;
+	cursor:pointer;
+	border-radius: 10px;
+}
+#comment-btn.active{
+	 background-color: #065fd4; /* YouTube blue */
+    cursor: pointer;
+}
+.display-comments{
+	margin-top:20px;
+	display: flex;
+	gap:20px;
+	border:2px solid black;
+}
+.display-comments img{
+	height: 50px;
+	weight:50px;
+}
+.display-comments-meta{
+	display: flex;
+	gap :8px;
+}
+.display-comments-meta span{
+	font-size: 0.9rem;
+    color: #606060;
+}
+.three-dot{
+	position: absolute;
+	left: 60%;
+	cursor: pointer;
+}
+.comment-text{
+	margin-top: 8px;
+	
+}
+.comment-updations{
+	position: absolute;
+	left: 52%;
+	display: flex;
+	gap:10px;
+	flex-direction: column;
+	border:2px solid black;
+	border-radius: 8px;
+	width: 100px;
+	height: 70px;
+	justify-content: center;
+	align-items: center;
+	
+}
+.edit-btn:hover{
+	background-color: #ccc;
+	
+	
+}
+.edit-btn i{
+	margin-right: 10px;
+	
+}
+.delete-btn i{
+	margin-right: 10px;
+}

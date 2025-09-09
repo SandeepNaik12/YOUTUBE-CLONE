@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div th:fragment="sidebar">
+    <div class="yt-sidebar">
+        <a th:href="@{/index}" class="yt-sidebar-item">
+            <i class="fa-solid fa-house yt-icon"></i>
+            <span class="yt-label">Home</span>
+        </a>
+        <a href="#" class="yt-sidebar-item">
+            <i class="fa-solid fa-bolt yt-icon"></i>
+            <span class="yt-label">Shorts</span>
+        </a>
+        <a href="#" class="yt-sidebar-item">
+            <i class="fa-solid fa-tv yt-icon"></i>
+            <span class="yt-label">Subscriptions</span>
+        </a>
+        <a href="#" class="yt-sidebar-item">
+            <i class="fa-solid fa-user yt-icon"></i>
+            <span class="yt-label">You</span>
+        </a>
+        <a href="#" class="yt-sidebar-item">
+            <i class="fa-solid fa-download yt-icon"></i>
+            <span class="yt-label">Downloads</span>
+        </a>
+    </div>
+</div>
+</body>
+</html>

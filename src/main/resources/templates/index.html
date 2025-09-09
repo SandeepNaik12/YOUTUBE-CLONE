@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="layout ::Layout(~{::content})">
+<body>
+	<div th:fragment="content">
+		
+		<div class="video-list">
+			<div th:each="video : ${videos}" class="video-card">
+			
+				<a th:href="@{'/videos/' + ${video.id}}"> <img
+					th:src="${video.thumnailUrl}" alt="Thumbnail" class="thumnailUrl">
+				</a>
+
+				<div class="video-details">
+					<img th:src="${video.channel.profileImageUrl}" alt="Channel"
+						th:width="36px" th:height="36px" class="chanel-pic">
+					<div class="video-meta">
+						<h3 th:text="${video.title}"></h3>
+						<p th:text="${video.channel.channelName}"></p>
+						<p class="video-stats">
+							<span th:text="${video.views+' '+'views'}"></span> 
+							<span> • </span> 
+							<span th:attr="data-time=${video.uploadTime}" th:text="${video.uploadTime}" class="upload-time"></span>
+						</p>
+
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+	</div>
+
+</body>
+</html>

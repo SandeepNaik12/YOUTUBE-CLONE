@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	th:replace="layout::Layout(~{::content})">
+<head>
+<meta charset="UTF-8">
+<title th:text="${video.title}">Video</title>
+
+</head>
+<body>
+	<div th:fragment="content">
+	
+		<div class="video-container">
+			<!-- Left Section -->
+			<div class="video-left-section">
+				<!-- Video Player -->
+				<video id="player" 
+			       width="100%" 
+			       controls 
+			       autoplay 
+			       th:attr="video_id-data=${video.id}, data-checkviews=${checkViews}">
+			    	<source th:src="${video.videoUrl}" type="video/mp4">
+		   			 Your browser does not support the video tag.
+				</video>
+
+				<!-- Video Title -->
+				<h2 class="video-titles" th:text="${video.title}"></h2>
+
+				<!-- Channel Info -->
+				<div class="video-channel-info">
+					<div class="video-channel-details">
+						<img th:src="${video.channel.profileImageUrl}" alt="Channel Logo" 
+							class="video-channel-logo">
+						<div class="video-sub-details">
+							<h3 th:text="${video.channel.channelName}">Channel Name</h3>
+							<p th:text="${video.channel.subscribersCount+'subscribers'}" id="sub-count"></p>
+						</div>
+						<button class="subscribe-btn"  th:attr="data-channel-id=${video.channel.id}" th:text="${subscribed ? 'Subscribed' : 'Subscribe'}">Subscribe</button>
+					</div>
+					<div class="video-channel-actions">
+						<div class="likes-part">
+							<button class="like-btn" th:attr="video-id=${video.id}">
+								<i th:class="${checklikes  ? 'fa-solid fa-thumbs-up' : 'fa-regular fa-thumbs-up'}"></i>
+								<span th:text="${video.likes}" id="likes-count"></span>
+							</button>
+						</div>
+						<button class="share-btn">🔗 Share</button>
+						<button class="download-btn">⬇️ Download</button>
+					</div>
+				</div>
+
+				<!-- Video Description -->
+				<p class="video-description" th:text="${video.description}"></p>
+				<p>Views: <span id="views-count" th:text="${video.views}">0</span></p>
+				
+				<div class="unsubscribe-popup" id="unsubscribe-popup">
+					<div class="unsubscribe-buttons">
+						<p><i class="fa-solid fa-bell"></i>All</p>		
+						<p><i class="fa-solid fa-bell"></i>None</p>
+						<p id="unsubscribeAction" ><i class="fa-solid fa-user"></i>Unsubscribe</p>
+						
+					</div>upload-time
+				</div>
+				
+				<!-- comment section  -->
+				<div class="comments-section">
+					<div class="comments-header">
+						<b>1</b>
+						<b>Comments</b>						
+					</div>
+					
+					<div class="comments">
+						<div class="new-comment">
+							<img th:src="${channel.profileImageUrl}" alt="" />
+							<input type="text" id="comment-input" onclick="expandComment()" placeholder="Add a comment.."/>
+							
+							<div id="comment-expanded" class="hidden">
+								<textarea id="comment-textarea"  class="comment-textarea">Add a comment</textarea>
+								<div class="comment-actions">
+									<button class="cancel-btn" id="cancel-btn" onclick="closeCommentBox()">Cancel</button>
+									<button class="comment-btn" id="comment-btn" onclick="addComment()" th:attr="vId=${video.id}">Comment</button>
+								</div>
+							</div>
+						</div>
+						
+						<div class="display-comments" th:each="comments:${comments}">
+							<img  th:src="${comments.video.channel.profileImageUrl}" alt="image not-found" />
+							<div class="display-comments-details">
+								<div class="display-comments-meta">
+									<h4 th:text="${comments.video.channel.channelName}"></h4>
+									<span th:attr="data-time=${comments.createdAt}" th:text="${comments.createdAt}" class="comment-time"></span>
+									<div class="comment-updations" id="comment-updations">
+										<div class="edit-btn" id="edit-btn"><i class="fa-solid fa-pencil"></i>Edit</div>
+										<div class="delete-btn" id="delete-btn"><i class="fa-solid fa-trash"></i>Delete</div>
+									</div>
+									<p class="three-dot"><i class="fa-solid fa-ellipsis-vertical" ></i></p>
+									
+								</div>
+								<p th:text="${comments.text}" class="comment-text"></p>
+							</div>
+							
+							
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Right Section (Recommended Videos) -->
+			<div class="video-right-section">
+				<div class="recommended-video" th:each="rec : ${recommendedVideos}">
+					<a th:href="@{'/videos/' + ${rec.id}}"> 
+					<img th:src="${rec.thumnailUrl}" alt="Thumbnail" class="thumbnail">
+					</a>
+					<div class="video-meta">
+						<h4 th:text="${rec.title}"></h4>
+						<p th:text="${rec.channel.channelName}"></p>
+						<span th:text="${rec.views}" id="views"></span>.
+						<span th:attr="data-time=${video.uploadTime} "th:text="${rec.uploadTime}" class="upload-time" id="upload-time"></span>
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

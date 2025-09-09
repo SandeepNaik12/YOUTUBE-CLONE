@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Upload Video</title>
+</head>
+<body>
+<h2>Upload Video</h2>
+<form th:action="@{/uploadVideo}" method="post" enctype="multipart/form-data">
+    <input type="text" name="title" placeholder="Title" required><br><br>
+    <textarea name="description" placeholder="Description" required></textarea><br><br>
+
+
+    <label>Thumbnail:</label>
+    <input type="file" name="thumbnailFile" accept="image/*" required><br><br>
+
+    <label>Video:</label>
+    <input type="file" name="videoFile" accept="video/*" required><br><br>
+
+    <button type="submit">Upload</button>
+</form>
+</body>
+</html>

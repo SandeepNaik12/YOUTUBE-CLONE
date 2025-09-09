@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+ 
+</head>
+<body>
+<div th:fragment="navbar" class="navbar">
+    <!-- Left -->
+    <div class="left-section">
+        <i class="fa-solid fa-bars menu-icon"></i>
+        <img src="/images/youtube-logo.png" alt="YouTube" class="logo">
+    </div>
+
+    <!-- Center -->
+    <div class="center-section">
+        <input type="text" placeholder="Search">
+        <button class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+
+    <!-- Right -->
+    <div class="right-section">
+        <a th:href="@{/uploadVideo}" class="create-btn"><i class="fa-solid fa-plus"></i> Create</a>
+        <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+       	<span th:text="${#strings.substring(channel.channelName,0,1)}" class="profile" onclick="showProfile()" id="profile"></span>
+       	
+       	
+       	
+    </div>
+    <div class="profile-div" id="profile-div">
+    		<div class="profile-head">
+    			<img th:src="${channel.profileImageUrl}" alt="add profile pic "  class="profile-pic"/>
+    			<div class="profile-meta">
+    				<p th:text="${channel.channelName}"></p>
+    				<a href="#">view  your channel</a>
+    			</div>
+    			
+    		</div>
+    	<div class="profile-body">
+		    <form th:action="@{/logout}" method="post">
+		        <button type="submit" class="logout-btn">
+		            <i class="fa-solid fa-right-from-bracket"></i>
+		            <span>Sign out</span>
+		        </button>
+		    </form>
+			<button class="settings-btn">
+				<i class="fa-solid fa-gear"></i>
+				<span>Settings</span>
+			</button>
+		    
+		</div>
+
+    		
+    </div>
+</div>
+</body>
+</html>
